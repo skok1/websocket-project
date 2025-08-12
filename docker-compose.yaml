@@ -1,0 +1,21 @@
+version: '3.5'
+
+services:
+  websocket_app:
+    image: websocket_app
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: websocket_app
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./app:/app
+    networks:
+      - websocket_network
+
+
+networks:
+  websocket_network:
+    external: true
+    name: websocket_network
